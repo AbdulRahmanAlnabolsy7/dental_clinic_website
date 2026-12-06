@@ -1,24 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style/style.css" />
-  </head>
-  <body>
-    <script>
-      const burger = document.querySelector(".burger");
-      if (burger) {
-        burger.addEventListener("click", () => {
-          menu.classList.toggle("active");
-          burger.textContent = menu.classList.contains("active") ? "✖" : "☰";
-        });
-      }
-    </script>
     <header class="header">
       <div class="r-nav">
         <div class="logo">
-          <a href="#"
+          <a href="index.html" aria-label="Home"
             ><svg
               preserveAspectRatio="none"
               data-bbox="20 42 160 116"
@@ -83,9 +66,9 @@
                 ></path>
               </g></svg></a>
         </div>
-        <div class="title"><a href="#">Dove & Smile Studio</a></div>
+        <div class="title"><a href="index.html">Dove & Smile Studio</a></div>
       </div>
-      <nav class="nav">
+      <nav class="nav" id="main-navigation" aria-label="Main navigation">
         <ul class="nav-ul">
           <li class="nav-li"><a href="index.html">Home</a></li>
           <li class="nav-li"><a href="about.html">About</a></li>
@@ -94,7 +77,5 @@
           <li class="nav-li"><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-      <div class="burger">☰</div>
+      <button class="burger" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Open menu">☰</button>
     </header>
-  </body>
-</html>

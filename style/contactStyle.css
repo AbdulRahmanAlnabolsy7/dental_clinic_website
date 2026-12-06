@@ -17,7 +17,8 @@ body {
     color: #24397c;
     gap: 40px;
     max-width: 50%;
-    min-width: 400px;
+    width: min(90%, 42rem);
+    min-width: 0;
     margin: 30px auto;
 }
 .contact-title{
@@ -31,17 +32,17 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    width: 70%;
-    input , textarea{
+    width: min(100%, 24rem);
+    select{
         font-size: 15px;
 
         border: none;                    
         border-bottom: 1px solid #24397c; 
            
-        outline: none;
+        padding: 0.65rem;
         background-color: transparent;    
     }
-    labal{
+    label{
         font-size: 12px;
     }
     

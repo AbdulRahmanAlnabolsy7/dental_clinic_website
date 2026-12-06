@@ -21,43 +21,6 @@ a {
   text-decoration: none;
   color: #24397c;
 }
-svg {
-  width: 50px;
-  height: 30px;
-}
-.header {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 5%;
-  background: white;
-  background: #f4f6ff;
-  min-height: 70px;
-  font-weight: 500;
-  z-index: 9999;
-}
-.r-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-.nav-ul {
-  list-style: none;
-  display: flex;
-  gap: 40px;
-}
-a:hover {
-  text-decoration: underline;
-  color: #182652;
-}
-.burger {
-  display: none;
-  font-size: 28px;
-  cursor: pointer;
-  z-index: 10000;
-  position: relative;
-}
 /* Hero Section */
 .hero {
   background: var(--light-gray);
@@ -105,19 +68,13 @@ a:hover {
   text-decoration: none;
   transition: all 0.3s ease;
   cursor: pointer;
-  a{
-    color: var(--primary-navy);
-    text-decoration: none;
-  }
 }
 
 .btn-book:hover {
   background: var(--primary-navy);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(43, 62, 110, 0.2);
-  a{
-    color: var(--white);
-  }
+  color: var(--white);
 }
 
 /* Hero Images */
@@ -386,36 +343,6 @@ a:hover {
   }
 }
 
-@media (max-width: 850px) {
-  .nav {
-    position: relative;
-    top: 70px;
-    left: 0;
-    right: 0;
-    background: #f4f6ff;
-    overflow: hidden;
-    max-height: 0;
-    transition: all 0.5s ease;
-    z-index: 100;
-  }
-  .nav.active {
-    max-height: 250px;
-    overflow: visible;
-    padding: 20px 0;
-  }
-  .nav-ul {
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-  }
-  .burger {
-    display: block;
-    z-index: 1000;
-  }
-  .contact-main {
-    max-width: 90%;
-  }
-}
 
 @media (max-width: 768px) {
   .about-left h1,
@@ -434,27 +361,6 @@ a:hover {
   .discover-btn {
     padding: 14px 40px;
     font-size: 16px;
-  }
-  .header .container {
-    padding: 0 30px;
-  }
-  .hamburger {
-    display: flex;
-  }
-  .nav {
-    position: fixed;
-    left: -100%;
-    top: 70px;
-    flex-direction: column;
-    background: var(--light-gray);
-    width: 100%;
-    padding: 40px 30px;
-    gap: 30px;
-    transition: left 0.3s ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  }
-  .nav.active {
-    left: 0;
   }
   .hero {
     padding: 140px 30px 80px;
@@ -508,4 +414,16 @@ a:hover {
   .about {
     padding: 100px 10px;
   }
+}
+
+.reveal { transition: opacity 0.45s ease, transform 0.45s ease; }
+.reveal-pending { opacity: 0; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; }
+  .reveal-pending { opacity: 1; transform: none; }
+}
+
+@media (max-width: 480px) {
+  .section-header h1 { font-size: clamp(2rem, 10vw, 3rem); }
+  .testimonials-section h2, .testimonial-text, .testimonial-author { padding-inline: 1rem; }
 }
